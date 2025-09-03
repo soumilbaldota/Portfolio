@@ -1,30 +1,35 @@
 import type React from "react"
-import "@/app/globals.css"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
-import { ThemeProvider } from "@/components/theme-provider"
+import { Space_Grotesk, DM_Sans } from "next/font/google"
+import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"] })
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-heading",
+})
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-body",
+})
 
 export const metadata: Metadata = {
-  title: "Soumil Baldota | Software Engineer & Researcher",
+  title: "Soumil Baldota - Software Engineer",
   description:
-    "Portfolio website showcasing the work and projects of Soumil Baldota, a software engineer and researcher specializing in backend development, AI/ML, and performance optimization.",
-    generator: 'v0.dev'
+    "Portfolio of Soumil Baldota, Software Engineer specializing in backend development, DevOps, and system architecture.",
+  generator: "v0.app",
 }
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode
-}) {
+}>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${spaceGrotesk.variable} ${dmSans.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   )
 }
