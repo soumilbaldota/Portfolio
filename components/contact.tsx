@@ -65,7 +65,7 @@ export default function Contact() {
                   className="flex items-center gap-3 text-gray-300 hover:text-indigo-400 transition-colors"
                 >
                   <Mail className="h-5 w-5" />
-                  <span>contact@soumilbaldota.com</span>
+                  <span>soumilbaldota@gmail.com</span>
                 </a>
 
                 <a
